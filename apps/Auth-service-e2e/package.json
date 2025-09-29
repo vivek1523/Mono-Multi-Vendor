@@ -1,0 +1,26 @@
+{
+  "name": "@mono-multi-vendor/Auth-service-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@mono-multi-vendor/Auth-service"
+    ],
+    "targets": {
+      "e2e": {
+        "executor": "@nx/jest:jest",
+        "outputs": [
+          "{projectRoot}/test-output/jest/coverage"
+        ],
+        "options": {
+          "jestConfig": "apps/Auth-service-e2e/jest.config.ts",
+          "passWithNoTests": true
+        },
+        "dependsOn": [
+          "@mono-multi-vendor/Auth-service:build",
+          "@mono-multi-vendor/Auth-service:serve"
+        ]
+      }
+    }
+  }
+}
