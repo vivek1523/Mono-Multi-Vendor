@@ -1,6 +1,5 @@
 generator client {
   provider = "prisma-client-js"
-  output   = "../generated/prisma"
 }
 
 datasource db {
@@ -19,7 +18,7 @@ model Images {
 model Users {
   id String @id @default(auto()) @map("_id") @db.ObjectId
   name String
-  email String
+  email String @unique
   password String?
   following String[]
   avatar Images?

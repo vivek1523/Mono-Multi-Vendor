@@ -65,5 +65,27 @@ export const SentOTP = async(name:string, email: string, template: string) =>{
   //Redis Setup
   await redis.set(`otp:${email}`, OTP, "EX", 120);
   await redis.set(`otp_cooldown:${email}`, "true", "EX", 60);
+}
 
+export const VerifyOTP = async(email:string,OTP:string,next:NextFunction) =>{
+  const OTPstorage = await redis.get(`otp:${email}`);
+  if(!OTPstorage){
+    throw new ValidationError("Invalid or Expired OTP!");
+  }
+
+  const FailedAttemptsKey = `otp_attempts:${email}`;
+  const FailedAttempts = parseInt((await redis.get(FailedAttemptsKey)) || "0");
+
+  if(OTPstorage != OTP){
+    if(FailedAttempts > 2){
+      await redis.set(`otp_lock:${email}`, "locked","EX",1800);
+      await redis.del(`otp:${email}`, FailedAttemptsKey);
+      throw new ValidationError(
+          "Too Many failed Attempts, Your Account is locked for 30 Minutes!"
+        );
+    }
+    await redis.set(FailedAttemptsKey,FailedAttempts+1,"EX",300);
+    throw new ValidationError(`Incorrect OTP, ${2 - FailedAttempts} attempts left.`);
+  }
+  await redis.del(`OTP:${email}`, FailedAttemptsKey);
 }

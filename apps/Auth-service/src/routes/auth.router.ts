@@ -1,8 +1,8 @@
 import Express, { Router } from 'express';
-import { UserRegister } from '../controllers/auth.controller';
+import { UserRegister, VerifyUser } from '../controllers/auth.controller';
 
 const router:Router = Express.Router();
 
-router.post("/user/registration", UserRegister);
-
+router.post("/user_registration", UserRegister);
+router.post("/verify-user", VerifyUser);
 export default router;

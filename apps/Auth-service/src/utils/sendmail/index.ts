@@ -19,10 +19,11 @@ const Transporter = Nodemailer.createTransport({
 const RenderEmailTemplate = async(templateName: string, data: Record<string, any>): Promise<string> =>{
     const TemplatePath = Path.join(
         process.cwd(),
+        "apps",
         "Auth-service",
         "src",
         "utils",
-        "email-template",
+        "email-templates",
         `${templateName}.ejs`
     );
 
